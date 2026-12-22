@@ -6,6 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+### Changed
+- After you publish a post, you see its web address with a Copy the link button. With no subscribers yet, the publish page says nobody is emailed instead of offering the email options.
+
 ## [0.53.2] - 2026-11-01
 
 ### Fixed

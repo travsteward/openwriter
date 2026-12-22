@@ -85,3 +85,8 @@ plugin (`plugins/publish/client/`), so the desktop app and the web app run the s
   without a key the dashboard opens on its email-code sign-in, which saves the key to the plugin.
   The remembered site moved from one browser key to one per profile: on the desktop all profiles
   share one address, and a test profile's choice must never act on the real site.
+
+- **2026-12-22 — Publishing ends on the link; no email options without subscribers.** In a newcomer
+  walk-through the finished page hid the address behind View post, though a link to send is what the
+  writer came for, and an email switch already on made them fear writing to strangers. The options come
+  back with the first subscriber.

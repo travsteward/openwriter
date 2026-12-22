@@ -110,8 +110,14 @@ export default function Publish() {
   if (result) {
     return (
       <Page title="Publish">
-        <Notice>{result.text}{result.url && <> · <a href={result.url} target="_blank" rel="noopener noreferrer">View post</a></>}</Notice>
-        <div className="ows-actions"><Btn onClick={() => go('posts')}>See all posts</Btn></div>
+        <Notice>{result.text}{result.url && <> · <a href={result.url} target="_blank" rel="noopener noreferrer">{result.url.replace(/^https?:\/\//, '')}</a></>}</Notice>
+        <div className="ows-actions">
+          {result.url && (
+            <ActionBtn kind="primary" label="Copy the link" doing="Copying..."
+              run={() => navigator.clipboard.writeText(result.url!)} done={() => 'Copied. Send it to anyone you like.'} />
+          )}
+          <Btn onClick={() => go('posts')}>See all posts</Btn>
+        </div>
       </Page>
     );
   }
@@ -148,16 +154,16 @@ export default function Publish() {
             </select>
           </Field>
         )}
-        <Toggle label="Email it to subscribers" checked={email} onChange={setEmail}
-          hint={`${n === null ? '' : `${n.toLocaleString()} ${n === 1 ? 'person' : 'people'}`}${posted?.status === 'published' ? ' · a post already emailed is not sent again' : ''}`} />
-        {email && audience === 'paid' && (
+        {n === 0 ? <p className="ows-sub">Nobody is emailed: you have no {audience === 'paid' ? 'paid ' : ''}subscribers yet.</p> : <Toggle label="Email it to subscribers" checked={email} onChange={setEmail}
+          hint={`${n === null ? '' : `${n.toLocaleString()} ${n === 1 ? 'person' : 'people'}`}${posted?.status === 'published' ? ' · a post already emailed is not sent again' : ''}`} />}
+        {email && n !== 0 && audience === 'paid' && (
           <Toggle label="Also email free subscribers the free part" checked={freePreview} onChange={setFreePreview}
             hint="They get everything above the paywall and an invitation to upgrade." />
         )}
       </Section>
 
       <Section title="Subject and sharing">
-        {email && (
+        {email && n !== 0 && (
           <>
             <Field label="Test a second subject (optional)"
               hint={`The title is subject A. 20% of the list gets one of the two; the subject opened more goes to everyone else. Needs 200 or more recipients${n !== null && n < 200 ? `; you have ${n}` : ''}.`}>
