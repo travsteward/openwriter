@@ -496,22 +496,20 @@ export default function ReviewTab({
           <span className="floating-review__count" aria-live="polite" aria-atomic="true" title={cursor === 'title' && pendingTitle ? `${pendingTitle.from} → ${pendingTitle.to}` : 'Current change'}>{cursor === 'title' ? 'Title ' : ''}{slotIndex + 1}/{totalSlots}</span>
           <button type="button" onClick={handleGoToNext} aria-label="Next change" title="Next change (j)"><ChevronDown /></button>
         </div>
-        {previewable && (
-          <div className="floating-review__group floating-review__toggle">
-            <button type="button" aria-pressed={!showOriginal} onClick={() => { if (showOriginal) { if (cursor === 'title') setShowOriginal(false); else togglePreview(); } }} title="Show modified (o)">Modified</button>
-            <button type="button" aria-pressed={showOriginal} onClick={() => { if (!showOriginal) { if (cursor === 'title') setShowOriginal(true); else togglePreview(); } }} title="Show original (o)">Original</button>
-          </div>
-        )}
+        {/* Every group stays in place while changes are settled, greyed out when it has nothing to do:
+            a bar that shrank moved Reject under a pointer that had just pressed Accept. */}
+        <div className="floating-review__group floating-review__toggle">
+          <button type="button" disabled={!previewable} aria-pressed={!showOriginal} onClick={() => { if (showOriginal) { if (cursor === 'title') setShowOriginal(false); else togglePreview(); } }} title="Show modified (o)">Modified</button>
+          <button type="button" disabled={!previewable} aria-pressed={showOriginal} onClick={() => { if (!showOriginal) { if (cursor === 'title') setShowOriginal(true); else togglePreview(); } }} title="Show original (o)">Original</button>
+        </div>
         <div className="floating-review__group">
           <button type="button" className="floating-review__accept" onClick={handleAcceptCurrent} aria-label="Accept" title="Accept (a)"><Check /><span>Accept</span></button>
           <button type="button" className="floating-review__reject" onClick={handleRejectCurrent} aria-label="Reject" title="Reject (r)"><XIcon /><span>Reject</span></button>
         </div>
-        {totalSlots > 1 && (
-          <div className="floating-review__group floating-review__bulk">
-            <button type="button" className="floating-review__accept" onClick={handleAcceptAll} aria-label="Accept all" title="Accept all (Shift+A)"><DoubleCheck /><span>All</span></button>
-            <button type="button" className="floating-review__reject" onClick={handleRejectAll} aria-label="Reject all" title="Reject all (Shift+R)"><XIcon /><span>All</span></button>
-          </div>
-        )}
+        <div className="floating-review__group floating-review__bulk">
+          <button type="button" disabled={totalSlots < 2} className="floating-review__accept" onClick={handleAcceptAll} aria-label="Accept all" title="Accept all (Shift+A)"><DoubleCheck /><span>All</span></button>
+          <button type="button" disabled={totalSlots < 2} className="floating-review__reject" onClick={handleRejectAll} aria-label="Reject all" title="Reject all (Shift+R)"><XIcon /><span>All</span></button>
+        </div>
         {feedback && (
           <details className="floating-review__note" key={`${currentNode?.nodeId}:${feedback}`}>
             <summary>Agent note</summary>

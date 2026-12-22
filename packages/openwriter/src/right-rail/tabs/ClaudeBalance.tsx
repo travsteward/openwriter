@@ -110,7 +110,7 @@ export default function ClaudeBalance() {
         <label htmlFor="claude-threshold">Email me when it falls below</label>
         <select id="claude-threshold" className="plugin-config-input" value={Math.round(b.threshold_hc / 100)}
           onChange={(e) => settings({ threshold_cents: Number(e.target.value) })}>
-          {[100, 200, 500, 1000].map((c) => <option key={c} value={c}>${c / 100}</option>)}
+          {[25, 100, 200, 500, 1000].map((c) => <option key={c} value={c}>${c % 100 ? (c / 100).toFixed(2) : c / 100}</option>)}
         </select>
       </div>
 

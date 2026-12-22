@@ -30,8 +30,7 @@
   align-items: center;
   gap: 2px;
 }
-.floating-review__group + .floating-review__group,
-.floating-review__group + .floating-review__note {
+.floating-review__group + .floating-review__group {
   padding-left: 6px;
   border-left: 1px solid var(--border);
 }
@@ -62,8 +61,9 @@
 
 .floating-review__count { min-width: 34px; text-align: center; font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-.floating-review__note { position: relative; font-size: 12px; }
-.floating-review__note summary { cursor: pointer; padding: 5px 8px; white-space: nowrap; border-radius: 6px; border: 1px solid var(--review-note-border); background: var(--review-note-tint); color: var(--ink-dark); list-style: none; }
+/* Above the bar, not in it: a note on one change and none on the next would move the buttons. */
+.floating-review__note { position: absolute; right: 0; bottom: calc(100% + 6px); font-size: 12px; }
+.floating-review__note summary { cursor: pointer; padding: 5px 8px; white-space: nowrap; border-radius: 6px; border: 1px solid var(--review-note-border); background: linear-gradient(var(--review-note-tint), var(--review-note-tint)), var(--bg-surface); color: var(--ink-dark); list-style: none; }
 .floating-review__note summary::-webkit-details-marker { display: none; }
 .floating-review__note summary:hover { background: var(--bg-hover); }
 .floating-review__note summary:focus-visible { outline: 2px solid var(--accent); }
@@ -91,8 +91,7 @@
 @media (max-width: 600px) {
   .floating-review-slot { bottom: 16px; }
   .floating-review { gap: 4px; padding: 4px 6px; }
-  .floating-review__group + .floating-review__group,
-  .floating-review__group + .floating-review__note { padding-left: 4px; }
+  .floating-review__group + .floating-review__group { padding-left: 4px; }
   .floating-review button span,
   .floating-review__toggle,
   .floating-review__bulk { display: none; }

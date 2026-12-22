@@ -19,6 +19,13 @@ The right rail consolidates every contextual surface into a single tabbed sideba
 
 ## Decision log (append-only)
 
+### 2026-12-22 — The floating bar keeps its shape
+
+The bar is centred, and it dropped Modified/Original on changes that are not rewrites, the All pair
+at the last change, and grew an Agent note beside the buttons on changes that had one. Each of those
+moved Accept and Reject sideways between two presses; a new writer walking the flow pressed Reject
+while accepting change after change. All groups now stay and grey out, and the note sits above the bar.
+
 ### 2026-10-23 — The floating bar mounts only where its slot is shown
 
 An embedder with its own review on small screens (OpenWriter on the web, on a phone) hides
