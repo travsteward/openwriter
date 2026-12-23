@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ### Changed
 - After you publish a post, you see its web address with a Copy the link button. With no subscribers yet, the publish page says nobody is emailed instead of offering the email options.
+- You can change a post's title on the publish page, and it points to the secret link when a post is for just a few people.
 - The review bar keeps its shape as you go through changes, so Accept and Reject stay under your pointer.
 - You can ask to be emailed when your OpenWriter balance falls below $0.25.
 

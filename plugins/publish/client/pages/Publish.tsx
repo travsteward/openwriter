@@ -36,6 +36,7 @@ export default function Publish() {
   const [result, setResult] = useState<{ text: string; url?: string } | null>(null);
   const [previewing, setPreviewing] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [title, setTitle] = useState(app.title);
   const [, bump] = useState(0);
   const posted = app.metadata?.sitePost as { id?: string; status?: string; url?: string; site?: string } | undefined;
   const key = useSiteKey();
@@ -47,6 +48,7 @@ export default function Publish() {
   useEffect(() => { run<Counts>('get_subscriber_counts').then(setCounts).catch(() => setCounts(null)); }, []);
   useEffect(() => { if (posted?.status === 'published') setEmail(false); }, [posted?.status]);
   useEffect(() => { setResult(null); setStep('edit'); setAuthors(null); }, [app.filename]);
+  useEffect(() => { setTitle(app.title); }, [app.filename, app.title]);
 
   const wall = useMemo(() => wallChoices(app.editor), [app.editor, audience, step]);
   const n = recipients(counts, audience);
@@ -114,7 +116,7 @@ export default function Publish() {
         <div className="ows-actions">
           {result.url && (
             <ActionBtn kind="primary" label="Copy the link" doing="Copying..."
-              run={() => navigator.clipboard.writeText(result.url!)} done={() => 'Copied. Send it to anyone you like.'} />
+              run={() => navigator.clipboard.writeText(result.url!).catch(() => { throw new Error('Your browser did not allow copying. Select the address above and copy it.'); })} done={() => 'Copied. Send it to anyone you like.'} />
           )}
           <Btn onClick={() => go('posts')}>See all posts</Btn>
         </div>
@@ -125,6 +127,10 @@ export default function Publish() {
   return (
     <Page title={`Publish "${app.title || 'Untitled'}"`} sub={`To ${host(info.address)}`}>
       <Section>
+        <Field label="Title">
+          <input className="ows-input" value={title} onChange={(e) => setTitle(e.target.value)}
+            onBlur={() => { const t = title.trim(); if (!t) setTitle(app.title); else if (t !== app.title) owApi().app.setTitle(t); }} />
+        </Field>
         <div className="ows-cover-row">
           <button type="button" className={`ows-cover${cover ? ' ows-cover--set' : ''}`} onClick={() => void chooseCover()}
             style={cover ? { backgroundImage: `url(${cover})` } : undefined} aria-label={cover ? 'Change the cover picture' : 'Add a cover picture'}>
@@ -139,7 +145,7 @@ export default function Publish() {
         {when === 'schedule' && (
           <Field label="Date and time"><input className="ows-input" type="datetime-local" value={at} onChange={(e) => setAt(e.target.value)} /></Field>
         )}
-        <Field label="Who can read it">
+        <Field label="Who can read it" hint={live ? undefined : 'For just a few people, use "Copy a secret link" further down instead of publishing.'}>
           <Tabs label="Who can read it" value={audience} onChange={setAudience} options={[{ value: 'everyone', label: 'Everyone' }, { value: 'paid', label: 'Paid subscribers' }]} />
         </Field>
         {paidPart && audience === 'everyone' && <Notice>This post has a part for paid subscribers only. Everyone else reads the rest, without that part.</Notice>}
